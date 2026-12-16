@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 // meerkat-stack의 AI 문서를 지금 폴더에 넣는다.
-//   npx github:ByungjooPark/meerkat-stack                  공통 문서
-//   npx github:ByungjooPark/meerkat-stack java spring vue   공통 문서와 규칙
-//   npx github:ByungjooPark/meerkat-stack add vue           규칙만 추가
+//   npx --allow-git=root github:ByungjooPark/meerkat-stack                  공통 문서
+//   npx --allow-git=root github:ByungjooPark/meerkat-stack java spring vue   공통 문서와 규칙
+//   npx --allow-git=root github:ByungjooPark/meerkat-stack add vue           규칙만 추가
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
-const COMMAND = 'npx github:ByungjooPark/meerkat-stack';
+const COMMAND = 'npx --allow-git=root github:ByungjooPark/meerkat-stack';
 const BACKUP = '.meerkat-stack-backup';
 // Java 코드를 전제로 하므로 고르면 java 규칙도 함께 넣는다
 const NEEDS_JAVA = ['spring', 'mybatis', 'spring-security'];

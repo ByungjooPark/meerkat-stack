@@ -41,12 +41,13 @@ bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 
 
 - Claude Code를 설치하고 로그인한다.
 - Node.js(18.3 이상)와 git이 있어야 한다.
+- 명령의 `--allow-git=root`는 git 저장소에서 바로 받는 것을 허용하는 선택이다. npm 12부터는 이것이 없으면 설치가 막힌다.
 - 문서를 넣을 곳은 **Claude Code를 실행하는 폴더(프로젝트 루트)** 다. 터미널을 그 폴더에서 연다. 백엔드와 클라이언트가 다른 저장소이면 각각 넣는다.
 
 ### 공통 문서만 설치
 
 ```bash
-npx github:ByungjooPark/meerkat-stack
+npx --allow-git=root github:ByungjooPark/meerkat-stack
 ```
 
 설치할지 물으면 `y`를 누른다. 작업 방식 규칙, 스킬, 점검 에이전트, `CLAUDE.md` 양식이 들어간다.
@@ -64,7 +65,7 @@ npx github:ByungjooPark/meerkat-stack
 `spring`, `mybatis`, `spring-security`를 고르면 `java`는 함께 들어간다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue
+npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue
 ```
 
 ### 규칙만 추가 설치
@@ -74,7 +75,7 @@ npx github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue
 공통 문서를 이미 넣었고 규칙을 더할 때는 `add`를 붙인다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack add vue
+npx --allow-git=root github:ByungjooPark/meerkat-stack add vue
 ```
 
 ### 미어캣그램이면
@@ -82,13 +83,13 @@ npx github:ByungjooPark/meerkat-stack add vue
 `--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 미어캣그램 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack spring mybatis spring-security --example meerkatgram
+npx --allow-git=root github:ByungjooPark/meerkat-stack spring mybatis spring-security --example meerkatgram
 ```
 
 클라이언트 폴더에서는 다음과 같다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack vue --example meerkatgram
+npx --allow-git=root github:ByungjooPark/meerkat-stack vue --example meerkatgram
 ```
 
 ### 이미 파일이 있을 때
@@ -100,7 +101,7 @@ npx github:ByungjooPark/meerkat-stack vue --example meerkatgram
 문서의 새 판을 받을 때는 이렇게 한다. 새 판에서 없어진 파일은 지워지지 않는다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue --force
+npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue --force
 ```
 
 ### 명령을 쓸 수 없을 때: 내려받아 복사
