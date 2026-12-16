@@ -7,6 +7,7 @@
 - 사진 게시글을 올리고 댓글과 좋아요를 남기는 학습용 서비스.
 - 백엔드: Java 21, Spring Boot 4.1, Spring Security, JWT(jjwt), MyBatis, MySQL, MinIO, Lombok, springdoc
 - 클라이언트: Vue 3(JavaScript), Pinia 3, Vue Router 4, Axios, Vite
+- 문서 위치: `docs/`
 - 만들지 않는 것: 소셜 로그인, 회원 탈퇴, 게시글 통계, 배포
 
 ## 브랜치

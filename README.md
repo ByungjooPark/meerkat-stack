@@ -16,14 +16,14 @@ AI의 답이 항상 맞는 것은 아니다. 문서는 방향을 맞춰 줄 뿐�
 common/                      어떤 프로젝트에나 넣는다
   CLAUDE.md                  내 프로젝트를 소개하는 양식
   .claude/rules/common/      AI가 일하는 방식
-  .claude/skills/            작업 절차 (커밋, PR, 구현, 설계 문서, 플로우차트)
-  .claude/agents/            문서 점검 담당
+  .claude/skills/            작업 절차 (커밋, PR, 구현)
 stacks/                      쓰는 기술만 골라 넣는다
   java/                      Java 규칙
   spring/                    Spring Boot 구조, 응답, 웹 보안 규칙
   mybatis/                   MyBatis 규칙
   spring-security/           접근 제어와 토큰 규칙
   vue/                       Vue, Pinia, Vue Router 규칙
+  docs/                      설계 문서 스킬과 점검 에이전트
 examples/meerkatgram/        CLAUDE.md를 채운 예시
 bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 명령
 ```
@@ -41,8 +41,9 @@ bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 
 
 - Claude Code를 설치하고 로그인한다.
 - Node.js(18.3 이상)와 git이 있어야 한다.
-- 명령의 `--allow-git=root`는 git 저장소에서 바로 받는 것을 허용하는 선택이다. npm 12부터는 이것이 없으면 설치가 막힌다.
-- 문서를 넣을 곳은 **Claude Code를 실행하는 폴더(프로젝트 루트)** 다. 터미널을 그 폴더에서 연다. 백엔드와 클라이언트가 다른 저장소이면 각각 넣는다.
+- **백엔드, 프론트, 문서 저장소를 따로 만드는 것**을 전제로 한다. 터미널을 저장소 폴더에서 열고 저장소마다 한 번씩 실행한다.
+
+`--allow-git=root`는 git 저장소에서 바로 받는 것을 허용하는 선택이다. npm 12부터는 이것이 없으면 설치가 막힌다.
 
 ### 공통 문서만 설치
 
@@ -50,29 +51,46 @@ bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 
 npx --allow-git=root github:ByungjooPark/meerkat-stack
 ```
 
-설치할지 물으면 `y`를 누른다. 작업 방식 규칙, 스킬, 점검 에이전트, `CLAUDE.md` 양식이 들어간다.
+설치할지 물으면 `y`를 누른다. 작업 방식 규칙, 커밋·PR·구현 스킬, `CLAUDE.md` 양식이 들어간다.
 
 ### 공통 문서와 규칙(rules) 설치
 
-설치할 수 있는 규칙은 다음과 같다. 쓰는 것만 적는다.
+설치할 수 있는 것은 다음과 같다. 쓰는 것만 적는다.
 
 - `java`: Java 문법과 코드 모양
 - `spring`: Spring Boot 구조, 요청과 응답, 입력과 비밀값
 - `mybatis`: 매퍼, SQL, 엔티티
 - `spring-security`: 접근 제어, 비밀번호, 토큰과 쿠키(JWT)
 - `vue`: Vue, Pinia, Vue Router
+- `docs`: 설계 문서 스킬(정책서부터 플로우차트까지)과 점검 에이전트
 
 `spring`, `mybatis`, `spring-security`를 고르면 `java`는 함께 들어간다.
 
+백엔드 저장소:
+
 ```bash
-npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue
+npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security
 ```
+
+프론트 저장소:
+
+```bash
+npx --allow-git=root github:ByungjooPark/meerkat-stack vue
+```
+
+문서 저장소:
+
+```bash
+npx --allow-git=root github:ByungjooPark/meerkat-stack docs
+```
+
+한 저장소에서 모두 할 때는 `java spring mybatis spring-security docs vue`처럼 함께 적는다.
 
 ### 규칙만 추가 설치
 
-설치할 수 있는 규칙: `java`, `spring`, `mybatis`, `spring-security`, `vue`
+설치할 수 있는 것: `java`, `spring`, `mybatis`, `spring-security`, `vue`, `docs`
 
-공통 문서를 이미 넣었고 규칙을 더할 때는 `add`를 붙인다.
+공통 문서를 이미 넣었고 더할 때는 `add`를 붙인다.
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack add vue
@@ -80,16 +98,35 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack add vue
 
 ### 미어캣그램이면
 
-`--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 미어캣그램 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
+`--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 **그 저장소에 맞는** 미어캣그램 예시로 받는다. 설치한 뒤 `<...>`로 남은 경로를 내 것으로 바꾼다.
+
+백엔드 저장소:
 
 ```bash
-npx --allow-git=root github:ByungjooPark/meerkat-stack spring mybatis spring-security --example meerkatgram
+npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security --example meerkatgram
 ```
 
-클라이언트 폴더에서는 다음과 같다.
+프론트 저장소:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack vue --example meerkatgram
+```
+
+문서 저장소:
+
+```bash
+npx --allow-git=root github:ByungjooPark/meerkat-stack docs --example meerkatgram
+```
+
+### 문서 저장소 연결
+
+백엔드와 프론트 저장소의 AI가 설계 문서를 읽으려면 두 가지가 필요하다.
+
+1. `CLAUDE.md`의 "문서 위치"에 문서 저장소의 `docs/` 경로를 적는다.
+2. `claude`를 실행할 때 문서 폴더를 연결한다. 실행 중이면 `/add-dir`를 입력한다.
+
+```bash
+claude --add-dir ../my-project-doc
 ```
 
 ### 이미 파일이 있을 때
@@ -98,54 +135,44 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack vue --example meerkatgram
 - `--force`를 붙이면 `.meerkat-stack-backup/`에 백업한 뒤 덮어쓴다. 내가 고친 규칙도 덮어쓰므로, 필요한 부분은 백업에서 다시 옮긴다.
 - `CLAUDE.md`는 `--force`와 `--example`을 함께 붙인 때만 덮어쓴다.
 
-문서의 새 판을 받을 때는 이렇게 한다. 새 판에서 없어진 파일은 지워지지 않는다.
+문서의 새 판을 받을 때는 설치할 때의 명령에 `--force`를 붙인다. 새 판에서 없어진 파일은 지워지지 않는다.
 
 ```bash
-npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue --force
+npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security --force
 ```
 
 ### 명령을 쓸 수 없을 때: 내려받아 복사
 
-GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 프로젝트 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
+GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 저장소 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
 
-직접 복사할 때는 `java`가 자동으로 들어가지 않는다. macOS, Linux, WSL, Git Bash에서는 필요한 것만 실행한다. 마지막 줄은 미어캣그램일 때다.
+직접 복사할 때는 `java`가 자동으로 들어가지 않는다. 모든 저장소에 `common`을 먼저 넣고, 그 저장소에 필요한 것을 더한다.
+
+macOS, Linux, WSL, Git Bash (백엔드 저장소 예):
 
 ```bash
 cp -r common/. 내프로젝트/
-```
-
-```bash
 cp -r stacks/java/. 내프로젝트/
 cp -r stacks/spring/. 내프로젝트/
 cp -r stacks/mybatis/. 내프로젝트/
 cp -r stacks/spring-security/. 내프로젝트/
+cp examples/meerkatgram/backend.md 내프로젝트/CLAUDE.md
 ```
 
-```bash
-cp -r stacks/vue/. 내프로젝트/
-```
-
-```bash
-cp examples/meerkatgram/CLAUDE.md 내프로젝트/CLAUDE.md
-```
-
-Windows PowerShell에서는 다음과 같다.
+Windows PowerShell (프론트 저장소 예):
 
 ```powershell
 robocopy common 내프로젝트 /E
-robocopy stacks\java 내프로젝트 /E
-robocopy stacks\spring 내프로젝트 /E
-robocopy stacks\mybatis 내프로젝트 /E
-robocopy stacks\spring-security 내프로젝트 /E
 robocopy stacks\vue 내프로젝트 /E
-copy examples\meerkatgram\CLAUDE.md 내프로젝트\CLAUDE.md
+copy examples\meerkatgram\client.md 내프로젝트\CLAUDE.md
 ```
+
+문서 저장소는 `stacks/docs`와 `examples/meerkatgram/docs.md`를 쓴다. 마지막 줄은 미어캣그램일 때만 실행한다.
 
 ### 설치 확인
 
 프로젝트 폴더에서 `claude`를 실행하고 확인한다.
 
-- `/skills`: 스킬 목록에 `git-commit`, `impl-flow` 등이 보인다.
+- `/skills`: 스킬 목록에 `git-commit`, `impl-flow` 등이 보인다. 문서 저장소에는 `req-spec`, `api-doc` 등도 보인다.
 - `/context`: 읽어 들인 `CLAUDE.md`와 규칙 파일을 볼 수 있다. `paths`가 있는 규칙은 해당 파일을 다룬 뒤에 읽힌다.
 - "이 프로젝트의 작업 방식을 요약해 줘"라고 물어본다.
 
@@ -183,7 +210,7 @@ git switch dev && git pull && git switch -c feat/login
 
 ### 설계 문서
 
-문서를 먼저 쓰면 AI가 그 문서를 기준으로 구현한다. 문서가 없어도 구현은 할 수 있고, 이때는 만들 내용을 확인받고 진행한다.
+**문서 저장소**에서 요청한다. 문서를 먼저 쓰면 AI가 그 문서를 기준으로 구현한다. 문서가 없어도 구현은 할 수 있고, 이때는 만들 내용을 확인받고 진행한다.
 
 | 순서 | 문서 | 요청 예 | 스킬 |
 |---|---|---|---|
@@ -204,10 +231,10 @@ git switch dev && git pull && git switch -c feat/login
 
 ### 플로우차트
 
-코드를 쓰기 전에 흐름을 그림으로 먼저 보면 따라가기 쉽다. 기능마다 **전체 길**(사용자 → 클라이언트 → 서버 → 저장소), **프론트엔드 흐름도**, **백엔드 흐름도**를 만든다.
+문서 저장소에서 만든다. 코드를 쓰기 전에 흐름을 그림으로 먼저 보면 따라가기 쉽다. 기능마다 **전체 길**(사용자 → 클라이언트 → 서버 → 저장소), **프론트엔드 흐름도**, **백엔드 흐름도**를 만든다.
 
 - API 설계와 화면 설계 뒤에 만드는 것을 권한다. 설계 문서가 없으면 기능을 설명하면 된다.
-- 구현한 뒤에 "플로우차트를 코드와 대조해 줘"라고 요청해 맞춘다.
+- 구현한 뒤에 코드 저장소를 `/add-dir`로 연결하고 "플로우차트를 코드와 대조해 줘"라고 요청해 맞춘다.
 - 원본은 `docs/07-flowchart/07-flowchart.md`다. **HTML로 만들어 브라우저에서 본다.** AI가 만들어 주며, 직접 만들 때는 아래 명령을 쓴다. Node.js와 인터넷이 필요하다.
 
 ```bash

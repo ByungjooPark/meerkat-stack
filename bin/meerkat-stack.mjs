@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // meerkat-stack의 AI 문서를 지금 폴더에 넣는다.
-//   npx --allow-git=root github:ByungjooPark/meerkat-stack                  공통 문서
-//   npx --allow-git=root github:ByungjooPark/meerkat-stack java spring vue   공통 문서와 규칙
-//   npx --allow-git=root github:ByungjooPark/meerkat-stack add vue           규칙만 추가
+// 저장소마다 한 번씩 실행한다. COMMAND = npx --allow-git=root github:ByungjooPark/meerkat-stack
+//   COMMAND java spring mybatis spring-security   백엔드 저장소
+//   COMMAND vue                                   프론트 저장소
+//   COMMAND docs                                  문서 저장소
+//   COMMAND add vue                               공통 문서 없이 추가
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
@@ -18,16 +20,19 @@ const folders = (parent) => readdirSync(join(source, parent), { withFileTypes: t
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
 const stacks = folders('stacks');
+const rules = stacks.filter((name) => name !== 'docs');
 const examples = folders('examples');
 
-const help = `사용법: ${COMMAND} [add] [규칙...] [선택]
+const help = `사용법: ${COMMAND} [add] [이름...] [선택]
 
   (없음)             공통 문서를 넣습니다
-  <규칙...>          공통 문서와 규칙을 넣습니다
-  add <규칙...>      규칙만 넣습니다
-  설치할 수 있는 규칙: ${stacks.join(', ')}
+  <이름...>          공통 문서와 고른 것을 넣습니다
+  add <이름...>      공통 문서 없이 고른 것만 넣습니다
 
-  --example <이름>   CLAUDE.md를 예시로 넣습니다 (${examples.join(', ')})
+  규칙               ${rules.join(', ')}
+  설계 문서          docs (설계 스킬과 점검 에이전트)
+
+  --example <이름>   CLAUDE.md를 고른 것에 맞는 예시로 넣습니다 (${examples.join(', ')})
   --force            내용이 다른 파일을 백업한 뒤 덮어씁니다
   --for claude       대상 AI 도구 (지금은 claude만 지원합니다)
   --help             이 도움말`;
@@ -76,9 +81,9 @@ if (values.for !== 'claude') fail(`'${values.for}'용 문서는 아직 없습니
 const rulesOnly = positionals[0] === 'add';
 const requested = rulesOnly ? positionals.slice(1) : positionals;
 const unknown = requested.filter((name) => !stacks.includes(name));
-if (unknown.length) fail(`없는 규칙입니다: ${unknown.join(', ')}`);
-if (rulesOnly && !requested.length) fail('add 뒤에 넣을 규칙을 적어 주세요.');
-if (rulesOnly && values.example !== undefined) fail('add는 규칙만 넣습니다. --example은 add 없이 쓰세요.');
+if (unknown.length) fail(`없는 이름입니다: ${unknown.join(', ')}`);
+if (rulesOnly && !requested.length) fail('add 뒤에 넣을 이름을 적어 주세요.');
+if (rulesOnly && values.example !== undefined) fail('add는 고른 것만 넣습니다. --example은 add 없이 쓰세요.');
 if (values.example !== undefined && !examples.includes(values.example)) fail(`없는 예시입니다: ${values.example}`);
 
 const target = process.cwd();
@@ -94,7 +99,12 @@ for (const folder of [...(rulesOnly ? [] : ['common']), ...selected.map((name) =
   const base = join(source, folder);
   for (const file of files(base)) plan.set(relative(base, file), file);
 }
-if (values.example) plan.set('CLAUDE.md', join(source, 'examples', values.example, 'CLAUDE.md'));
+if (values.example) {
+  // 고른 것이 한 저장소의 것이면 그 저장소용 예시를, 아니면 합친 예시를 넣는다
+  const kinds = new Set(selected.map((name) => (name === 'docs' ? 'docs' : name === 'vue' ? 'client' : 'backend')));
+  const file = kinds.size === 1 ? `${[...kinds][0]}.md` : 'CLAUDE.md';
+  plan.set('CLAUDE.md', join(source, 'examples', values.example, file));
+}
 
 const backup = join(target, BACKUP, new Date().toISOString().replace(/[:.]/g, '-'));
 const added = [];
@@ -132,5 +142,5 @@ if (kept.length) {
   if (kept.some((name) => name !== 'CLAUDE.md') && !values.force) console.log('새 판으로 바꾸려면 --force를 붙이세요. 지금 내용은 백업합니다.');
   if (kept.includes('CLAUDE.md')) console.log('CLAUDE.md는 그대로 두었습니다. 양식을 새로 받으려면 파일 이름을 바꾸고 다시 실행하세요.');
 }
-if (!selected.length) console.log(`\n공통 문서만 넣었습니다. 규칙을 더하려면: ${COMMAND} add <규칙> (${stacks.join(', ')})`);
+if (!selected.length) console.log(`\n공통 문서만 넣었습니다. 규칙이나 설계 문서를 더하려면: ${COMMAND} add <이름> (${stacks.join(', ')})`);
 if (added.includes('CLAUDE.md') && !values.example) console.log('\n다음 할 일: CLAUDE.md의 <...> 빈칸을 채우세요.');
