@@ -19,7 +19,10 @@ common/                      어떤 프로젝트에나 넣는다
   .claude/skills/            작업 절차 (커밋, PR, 구현, 설계 문서, 플로우차트)
   .claude/agents/            문서 점검 담당
 stacks/                      쓰는 기술만 골라 넣는다
-  java-spring/               Java, Spring Boot, MyBatis 규칙
+  java/                      Java 규칙
+  spring/                    Spring Boot 구조, 응답, 웹 보안 규칙
+  mybatis/                   MyBatis 규칙
+  spring-security/           접근 제어와 토큰 규칙
   vue/                       Vue, Pinia, Vue Router 규칙
 examples/meerkatgram/        CLAUDE.md를 채운 예시
 bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 명령
@@ -52,16 +55,21 @@ npx github:ByungjooPark/meerkat-stack
 
 설치할 수 있는 규칙은 다음과 같다. 쓰는 것만 적는다.
 
-- `java-spring`: Java, Spring Boot, MyBatis
+- `java`: Java 문법과 코드 모양
+- `spring`: Spring Boot 구조, 요청과 응답, 입력과 비밀값
+- `mybatis`: 매퍼, SQL, 엔티티
+- `spring-security`: 접근 제어, 비밀번호, 토큰과 쿠키(JWT)
 - `vue`: Vue, Pinia, Vue Router
 
+`spring`, `mybatis`, `spring-security`를 고르면 `java`는 함께 들어간다.
+
 ```bash
-npx github:ByungjooPark/meerkat-stack java-spring vue
+npx github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue
 ```
 
 ### 규칙만 추가 설치
 
-설치할 수 있는 규칙: `java-spring`, `vue`
+설치할 수 있는 규칙: `java`, `spring`, `mybatis`, `spring-security`, `vue`
 
 공통 문서를 이미 넣었고 규칙을 더할 때는 `add`를 붙인다.
 
@@ -74,7 +82,7 @@ npx github:ByungjooPark/meerkat-stack add vue
 `--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 미어캣그램 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack java-spring --example meerkatgram
+npx github:ByungjooPark/meerkat-stack spring mybatis spring-security --example meerkatgram
 ```
 
 클라이언트 폴더에서는 다음과 같다.
@@ -92,21 +100,24 @@ npx github:ByungjooPark/meerkat-stack vue --example meerkatgram
 문서의 새 판을 받을 때는 이렇게 한다. 새 판에서 없어진 파일은 지워지지 않는다.
 
 ```bash
-npx github:ByungjooPark/meerkat-stack java-spring vue --force
+npx github:ByungjooPark/meerkat-stack java spring mybatis spring-security vue --force
 ```
 
 ### 명령을 쓸 수 없을 때: 내려받아 복사
 
 GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 프로젝트 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
 
-macOS, Linux, WSL, Git Bash에서는 필요한 것만 실행한다. 마지막 줄은 미어캣그램일 때다.
+직접 복사할 때는 `java`가 자동으로 들어가지 않는다. macOS, Linux, WSL, Git Bash에서는 필요한 것만 실행한다. 마지막 줄은 미어캣그램일 때다.
 
 ```bash
 cp -r common/. 내프로젝트/
 ```
 
 ```bash
-cp -r stacks/java-spring/. 내프로젝트/
+cp -r stacks/java/. 내프로젝트/
+cp -r stacks/spring/. 내프로젝트/
+cp -r stacks/mybatis/. 내프로젝트/
+cp -r stacks/spring-security/. 내프로젝트/
 ```
 
 ```bash
@@ -121,7 +132,10 @@ Windows PowerShell에서는 다음과 같다.
 
 ```powershell
 robocopy common 내프로젝트 /E
-robocopy stacks\java-spring 내프로젝트 /E
+robocopy stacks\java 내프로젝트 /E
+robocopy stacks\spring 내프로젝트 /E
+robocopy stacks\mybatis 내프로젝트 /E
+robocopy stacks\spring-security 내프로젝트 /E
 robocopy stacks\vue 내프로젝트 /E
 copy examples\meerkatgram\CLAUDE.md 내프로젝트\CLAUDE.md
 ```

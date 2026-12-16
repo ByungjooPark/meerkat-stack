@@ -13,25 +13,11 @@ paths:
 - 패키지는 모두 소문자로 쓴다.
 - 파일 하나에 최상위 public 타입 하나만 둔다.
 
-## 의존성 주입
-
-- 생성자 주입만 쓴다. 필드 주입(`@Autowired` 필드)을 쓰지 않는다.
-- 주입받는 필드는 `private final`로 선언한다.
-- Lombok을 쓰면, 의존성만 대입하는 생성자는 `@RequiredArgsConstructor`로 만든다. 생성자 안에 로직이 있거나 상위 클래스 생성자를 호출할 때만 직접 쓴다.
-
 ## 불변성
 
 - DTO와 값 객체는 `record`로 쓴다.
-- 필드는 바꿀 필요가 없으면 `final`로 선언한다. (엔티티는 아래 "엔티티"를 따른다.)
+- 필드는 바꿀 필요가 없으면 `final`로 선언한다. (엔티티처럼 프레임워크가 필드를 채우는 클래스는 예외다.)
 - 컬렉션을 밖으로 내보낼 때는 `List.copyOf()` 같은 복사본을 돌려준다.
-
-## 엔티티 (MyBatis)
-
-- `@Setter`를 두지 않는다. 읽기는 `@Getter`를 쓴다.
-- 조회 결과와 생성한 키(`useGeneratedKeys`)는 MyBatis가 필드에 채운다. 그래서 필드는 `final`로 선언하지 않는다.
-- 생성자를 따로 만들면 MyBatis가 쓸 기본 생성자(`@NoArgsConstructor(access = AccessLevel.PROTECTED)`)를 함께 둔다.
-- 새 객체는 팩토리 메서드(`create`)나 생성자로 만든다.
-- 상태 변경은 의도가 드러나는 메서드로 한다. (예: `changeRefreshToken`) 쓰지 않는 수정 메서드는 미리 만들지 않는다.
 
 ## 멤버 순서
 
