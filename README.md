@@ -1,4 +1,4 @@
-# 웹 개발용 AI 문서 모음
+# meerkat-stack — 웹 개발용 AI 문서 모음
 
 [Claude Code](https://code.claude.com/docs)로 웹 서비스를 만들 때, AI가 **같은 방식으로 설명하고 같은 규칙으로 코드를 쓰도록** 알려 주는 문서 모음이다. 미어캣그램 프로젝트를 바탕으로 만들었고, 다른 웹 프로젝트에도 쓸 수 있다.
 
@@ -22,6 +22,7 @@ stacks/                      쓰는 기술만 골라 넣는다
   java-spring/               Java, Spring Boot, MyBatis 규칙
   vue/                       Vue, Pinia, Vue Router 규칙
 examples/meerkatgram/        CLAUDE.md를 채운 예시
+bin/meerkat.mjs              위의 문서를 내 프로젝트에 넣는 설치 명령
 ```
 
 각 용어의 뜻은 다음과 같다.
@@ -36,42 +37,80 @@ examples/meerkatgram/        CLAUDE.md를 채운 예시
 ### 준비
 
 - Claude Code를 설치하고 로그인한다.
-- 문서를 넣을 곳은 **Claude Code를 실행하는 폴더(프로젝트 루트)** 다. 백엔드와 클라이언트가 다른 저장소이면 각각 넣는다.
-- 이미 `CLAUDE.md`나 `.claude/`가 있으면 **덮어써지므로 먼저 백업한다.**
+- Node.js(18.3 이상)와 git이 있어야 한다.
+- 문서를 넣을 곳은 **Claude Code를 실행하는 폴더(프로젝트 루트)** 다. 터미널을 그 폴더에서 연다. 백엔드와 클라이언트가 다른 저장소이면 각각 넣는다.
 
-`.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
+아래 명령의 `<계정>`은 이 저장소 주소의 GitHub 계정이다.
 
-### macOS, Linux, WSL, Git Bash
+### 명령어 한 줄로 설치
 
-아래에서 `내프로젝트`는 내 프로젝트 폴더의 경로다. 이 문서가 있는 폴더에서 실행한다.
+```bash
+npx github:<계정>/meerkat-stack java-spring vue
+```
 
-1. 공통 문서를 넣는다.
+설치할지 물으면 `y`를 누른다. 쓰는 기술만 적는다(`java-spring`, `vue`). 공통 문서는 항상 들어간다.
+
+미어캣그램이면 `CLAUDE.md`를 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
+
+```bash
+npx github:<계정>/meerkat-stack java-spring --example meerkatgram
+```
+
+클라이언트 폴더에서는 다음과 같다.
+
+```bash
+npx github:<계정>/meerkat-stack vue --example meerkatgram
+```
+
+### 이미 파일이 있을 때
+
+- 내용이 다른 파일은 **덮어쓰지 않고** 이름을 알려 준다.
+- `--force`를 붙이면 `.meerkat-backup/`에 백업한 뒤 덮어쓴다. 내가 고친 규칙도 덮어쓰므로, 필요한 부분은 백업에서 다시 옮긴다.
+- `CLAUDE.md`는 `--force`와 `--example`을 함께 붙인 때만 덮어쓴다.
+
+문서의 새 판을 받을 때는 이렇게 한다. 새 판에서 없어진 파일은 지워지지 않는다.
+
+```bash
+npx github:<계정>/meerkat-stack java-spring vue --force
+```
+
+### `meerkat` 명령으로 쓰기 (선택)
+
+여러 프로젝트에 자주 넣는다면 한 번 설치해 두고 `meerkat`으로 부를 수 있다.
+
+```bash
+npm install -g github:<계정>/meerkat-stack
+```
+
+```bash
+meerkat java-spring vue
+```
+
+`meerkat --help`로 선택할 수 있는 것을 본다. 새 판을 받으려면 `npm install -g`를 다시 실행한다.
+
+### 명령을 쓸 수 없을 때: 내려받아 복사
+
+GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 프로젝트 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
+
+macOS, Linux, WSL, Git Bash에서는 필요한 것만 실행한다. 마지막 줄은 미어캣그램일 때다.
 
 ```bash
 cp -r common/. 내프로젝트/
 ```
 
-2. 쓰는 기술의 규칙을 넣는다. (백엔드)
-
 ```bash
 cp -r stacks/java-spring/. 내프로젝트/
 ```
-
-3. 쓰는 기술의 규칙을 넣는다. (클라이언트)
 
 ```bash
 cp -r stacks/vue/. 내프로젝트/
 ```
 
-4. 미어캣그램이면 예시로 `CLAUDE.md`를 바꾼다.
-
 ```bash
 cp examples/meerkatgram/CLAUDE.md 내프로젝트/CLAUDE.md
 ```
 
-### Windows PowerShell
-
-`robocopy`는 폴더를 합쳐서 복사한다. 필요한 것만 실행한다.
+Windows PowerShell에서는 다음과 같다.
 
 ```powershell
 robocopy common 내프로젝트 /E

@@ -1,0 +1,19 @@
+{
+  "name": "meerkat-stack",
+  "version": "1.0.0",
+  "description": "웹 개발용 AI 문서를 프로젝트에 넣는 도구",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "meerkat": "bin/meerkat.mjs"
+  },
+  "files": [
+    "bin",
+    "common",
+    "stacks",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  }
+}
