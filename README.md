@@ -26,13 +26,13 @@ AI의 답이 항상 맞는 것은 아니다. 문서는 방향을 맞춰 줄 뿐�
 
 ## 3. 프로젝트를 만드는 절차
 
-백엔드, 프론트, 문서 저장소를 따로 두고 처음부터 만드는 순서다. 이미 코드가 있는 프로젝트는 2번(설치와 `CLAUDE.md`)을 하고 5번부터 시작하면 된다.
+백엔드, 프론트, 문서 Git Repository를 따로 두고 처음부터 만드는 순서다. 이미 코드가 있는 프로젝트는 2번(설치와 `CLAUDE.md`)을 하고 5번부터 시작하면 된다.
 
 ```mermaid
 flowchart TD
-  A["1. 저장소와 브랜치 만들기"] --> B["2. 설치하고<br/>CLAUDE.md 채우기"]
+  A["1. Git Repository와<br/>브랜치 만들기"] --> B["2. 설치하고<br/>CLAUDE.md 채우기"]
   B --> C["3. 설계 문서 쓰고 확정하기"]
-  C --> D["4. 코드 저장소 준비하기"]
+  C --> D["4. 코드 Git Repository<br/>준비하기"]
   D --> E["5. 기능 하나 만들기<br/>구현, 실행, 점검, 커밋, PR"]
   E --> F{"다음에 할 일은?"}
   F -- "남은 기능이 있다" --> E
@@ -41,15 +41,15 @@ flowchart TD
   F -- "없다" --> H["완성"]
 ```
 
-### 1. 저장소와 브랜치 만들기
+### 1. Git Repository와 브랜치 만들기
 
-GitHub에 백엔드, 프론트, 문서 저장소를 만든다. 코드 저장소에는 기본 브랜치(`main` 또는 `master`)와 개발용 브랜치(`dev`)를 둔다.
+GitHub에 백엔드, 프론트, 문서 Git Repository를 만든다. 코드 Git Repository에는 기본 브랜치(`main` 또는 `master`)와 개발용 브랜치(`dev`)를 둔다.
 
 ### 2. 설치하고 CLAUDE.md 채우기
 
-저장소마다 [설치](#5-설치)하고 [CLAUDE.md를 채운다](#6-처음에-할-일-claudemd-채우기). AI는 이 파일을 보고 어떤 프로젝트인지 안다.
+Git Repository마다 [설치](#5-설치)하고 [CLAUDE.md를 채운다](#6-처음에-할-일-claudemd-채우기). AI는 이 파일을 보고 어떤 프로젝트인지 안다.
 
-### 3. 설계 문서 쓰고 확정하기 (문서 저장소)
+### 3. 설계 문서 쓰고 확정하기 (문서 Git Repository)
 
 요청하는 순서는 다음과 같다. 요구가 막연할 때만 질의서부터 시작한다.
 
@@ -57,11 +57,11 @@ GitHub에 백엔드, 프론트, 문서 저장소를 만든다. 코드 저장소�
 
 작은 프로젝트라면 요구사항 명세서, ERD, API만 써도 된다. 요청 예는 [설계 문서](#설계-문서)에 있다.
 
-### 4. 코드 저장소 준비하기
+### 4. 코드 Git Repository 준비하기
 
 프로젝트를 만든 다음 아래 두 가지를 한다.
 
-1. **문서 저장소를 연결한다.** [문서 저장소 연결](#문서-저장소-연결)을 따른다.
+1. **문서 Git Repository를 연결한다.** [문서 Git Repository 연결](#문서-git-repository-연결)을 따른다.
 2. **DB 테이블을 만든다.** "ERD를 보고 테이블 생성 SQL을 만들어 줘"라고 요청하고, SQL을 읽은 뒤 직접 실행한다.
 
 ### 5. 기능 하나 만들기
@@ -70,7 +70,7 @@ GitHub에 백엔드, 프론트, 문서 저장소를 만든다. 코드 저장소�
 
 ### 6. 요구가 바뀌면
 
-코드부터 고치지 않는다. 문서 저장소에서 "변경 요청 질의서 만들어 줘"로 시작해 답하고, 영향받는 문서의 새 버전을 확정한 뒤 구현한다.
+코드부터 고치지 않는다. 문서 Git Repository에서 "변경 요청 질의서 만들어 줘"로 시작해 답하고, 영향받는 문서의 새 버전을 확정한 뒤 구현한다.
 
 ## 4. 구성
 
@@ -103,9 +103,9 @@ bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 
 
 - Claude Code를 설치하고 로그인한다.
 - Node.js(18.3 이상)와 git이 있어야 한다.
-- **백엔드, 프론트, 문서 저장소를 따로 만드는 것**을 전제로 한다. 터미널을 저장소 폴더에서 열고 저장소마다 한 번씩 실행한다.
+- **백엔드, 프론트, 문서 Git Repository를 따로 만드는 것**을 전제로 한다. 터미널을 Git Repository 폴더에서 열고 Git Repository마다 한 번씩 실행한다.
 
-`--allow-git=root`는 git 저장소에서 바로 받는 것을 허용하는 선택이다. npm 12부터는 이것이 없으면 설치가 막힌다.
+`--allow-git=root`는 Git Repository에서 바로 받는 것을 허용하는 선택이다. npm 12부터는 이것이 없으면 설치가 막힌다.
 
 ### 공통 문서만 설치
 
@@ -128,25 +128,25 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack
 
 `spring`, `mybatis`, `spring-security`를 고르면 `java`는 함께 들어간다.
 
-백엔드 저장소:
+백엔드 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security
 ```
 
-프론트 저장소:
+프론트 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack vue
 ```
 
-문서 저장소:
+문서 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack docs
 ```
 
-한 저장소에서 모두 할 때는 `java spring mybatis spring-security docs vue`처럼 함께 적는다.
+한 Git Repository에서 모두 할 때는 `java spring mybatis spring-security docs vue`처럼 함께 적는다.
 
 ### 규칙만 추가 설치
 
@@ -160,31 +160,31 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack add vue
 
 ### 미어캣그램이면
 
-`--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 **그 저장소에 맞는** 미어캣그램 예시로 받는다. 설치한 뒤 `<...>`로 남은 경로를 내 것으로 바꾼다.
+`--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 **그 Git Repository에 맞는** 미어캣그램 예시로 받는다. 설치한 뒤 `<...>`로 남은 경로를 내 것으로 바꾼다.
 
-백엔드 저장소:
+백엔드 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security --example meerkatgram
 ```
 
-프론트 저장소:
+프론트 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack vue --example meerkatgram
 ```
 
-문서 저장소:
+문서 Git Repository:
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack docs --example meerkatgram
 ```
 
-### 문서 저장소 연결
+### 문서 Git Repository 연결
 
-백엔드와 프론트 저장소의 AI가 설계 문서를 읽으려면 두 가지가 필요하다.
+백엔드와 프론트 Git Repository의 AI가 설계 문서를 읽으려면 두 가지가 필요하다.
 
-1. `CLAUDE.md`의 "문서 위치"에 문서 저장소의 `docs/` 경로를 적는다.
+1. `CLAUDE.md`의 "문서 위치"에 문서 Git Repository의 `docs/` 경로를 적는다.
 2. `claude`를 실행할 때 문서 폴더를 연결한다. 실행 중이면 `/add-dir`를 입력한다.
 
 ```bash
@@ -205,11 +205,11 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis sprin
 
 ### 명령을 쓸 수 없을 때: 내려받아 복사
 
-GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 저장소 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
+GitHub의 `Code` → `Download ZIP`으로 받아 압축을 풀고, 그 폴더에서 복사한다. `내프로젝트`는 내 Git Repository 폴더의 경로다. 복사는 **있는 파일을 덮어쓰므로** `CLAUDE.md`와 `.claude/`가 있으면 먼저 백업한다. `.claude`처럼 점(`.`)으로 시작하는 폴더는 파일 탐색기에서 숨겨 보일 수 있다.
 
-직접 복사할 때는 `java`가 자동으로 들어가지 않는다. 모든 저장소에 `common`을 먼저 넣고, 그 저장소에 필요한 것을 더한다.
+직접 복사할 때는 `java`가 자동으로 들어가지 않는다. 모든 Git Repository에 `common`을 먼저 넣고, 그 Git Repository에 필요한 것을 더한다.
 
-macOS, Linux, WSL, Git Bash (백엔드 저장소 예):
+macOS, Linux, WSL, Git Bash (백엔드 Git Repository 예):
 
 ```bash
 cp -r common/. 내프로젝트/
@@ -220,7 +220,7 @@ cp -r stacks/spring-security/. 내프로젝트/
 cp examples/meerkatgram/backend.md 내프로젝트/CLAUDE.md
 ```
 
-Windows PowerShell (프론트 저장소 예):
+Windows PowerShell (프론트 Git Repository 예):
 
 ```powershell
 robocopy common 내프로젝트 /E
@@ -228,13 +228,13 @@ robocopy stacks\vue 내프로젝트 /E
 copy examples\meerkatgram\client.md 내프로젝트\CLAUDE.md
 ```
 
-문서 저장소는 `stacks/docs`와 `examples/meerkatgram/docs.md`를 쓴다. 마지막 줄은 미어캣그램일 때만 실행한다.
+문서 Git Repository는 `stacks/docs`와 `examples/meerkatgram/docs.md`를 쓴다. 마지막 줄은 미어캣그램일 때만 실행한다.
 
 ### 설치 확인
 
 프로젝트 폴더에서 `claude`를 실행하고 확인한다.
 
-- `/skills`: 스킬 목록에 `git-commit`, `impl-flow` 등이 보인다. 문서 저장소에는 `req-spec`, `api-doc` 등도 보인다.
+- `/skills`: 스킬 목록에 `git-commit`, `impl-flow` 등이 보인다. 문서 Git Repository에는 `req-spec`, `api-doc` 등도 보인다.
 - `/context`: 읽어 들인 `CLAUDE.md`와 규칙 파일을 볼 수 있다. `paths`가 있는 규칙은 해당 파일을 다룬 뒤에 읽힌다.
 - "이 프로젝트의 작업 방식을 요약해 줘"라고 물어본다.
 
@@ -276,7 +276,7 @@ git switch dev && git pull && git switch -c feat/login
 
 ### 설계 문서
 
-**문서 저장소**에서 요청한다. 문서를 먼저 쓰면 AI가 그 문서를 기준으로 구현한다. 문서가 없어도 구현은 할 수 있고, 이때는 만들 내용을 확인받고 진행한다.
+**문서 Git Repository**에서 요청한다. 문서를 먼저 쓰면 AI가 그 문서를 기준으로 구현한다. 문서가 없어도 구현은 할 수 있고, 이때는 만들 내용을 확인받고 진행한다.
 
 | 순서 | 문서 | 요청 예 | 스킬 |
 |---|---|---|---|
@@ -297,10 +297,10 @@ git switch dev && git pull && git switch -c feat/login
 
 ### 플로우차트
 
-문서 저장소에서 만든다. 코드를 쓰기 전에 흐름을 그림으로 먼저 보면 따라가기 쉽다. 기능마다 **전체 길**(사용자 → 클라이언트 → 서버 → 저장소), **프론트엔드 흐름도**, **백엔드 흐름도**를 만든다.
+문서 Git Repository에서 만든다. 코드를 쓰기 전에 흐름을 그림으로 먼저 보면 따라가기 쉽다. 기능마다 **전체 길**(사용자 → 클라이언트 → 서버 → DB), **프론트엔드 흐름도**, **백엔드 흐름도**를 만든다.
 
 - API 설계와 화면 설계 뒤에 만드는 것을 권한다. 설계 문서가 없으면 기능을 설명하면 된다.
-- 구현한 뒤에 코드 저장소를 `/add-dir`로 연결하고 "플로우차트를 코드와 대조해 줘"라고 요청해 맞춘다.
+- 구현한 뒤에 코드 Git Repository를 `/add-dir`로 연결하고 "플로우차트를 코드와 대조해 줘"라고 요청해 맞춘다.
 - 원본은 `docs/07-flowchart/07-flowchart.md`다. **HTML로 만들어 브라우저에서 본다.** AI가 만들어 주며, 직접 만들 때는 아래 명령을 쓴다. Node.js와 인터넷이 필요하다.
 
 ```bash

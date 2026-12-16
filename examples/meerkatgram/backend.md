@@ -1,13 +1,13 @@
 # CLAUDE.md — 미어캣그램 백엔드
 
-`common/`의 `CLAUDE.md` 양식을 미어캣그램 백엔드 저장소에 맞게 채운 예시다. AI가 일하는 방식은 `.claude/rules/common/work-style.md`에 있다.
+`common/`의 `CLAUDE.md` 양식을 미어캣그램 백엔드 Git Repository에 맞게 채운 예시다. AI가 일하는 방식은 `.claude/rules/common/work-style.md`에 있다.
 
 ## 프로젝트
 
 - 사진 게시글을 올리고 댓글과 좋아요를 남기는 학습용 서비스.
-- 이 저장소: 백엔드
+- 이 Git Repository: 백엔드
 - 백엔드: Java 21, Spring Boot 4.1, Spring Security, JWT(jjwt), MyBatis, MySQL, MinIO, Lombok, springdoc
-- 문서 위치: <문서 저장소의 docs 경로. 예: ../meerkatgram-doc/docs> (내 컴퓨터의 경로로 바꾼다)
+- 문서 위치: <문서 Git Repository의 docs 경로. 예: ../meerkatgram-doc/docs> (내 컴퓨터의 경로로 바꾼다)
 - 만들지 않는 것: 소셜 로그인, 회원 탈퇴, 게시글 통계, 배포
 
 ## 브랜치

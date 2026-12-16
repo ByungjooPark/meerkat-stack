@@ -1,15 +1,15 @@
 # CLAUDE.md — 미어캣그램 문서
 
-`common/`의 `CLAUDE.md` 양식을 미어캣그램 문서 저장소에 맞게 채운 예시다. AI가 일하는 방식은 `.claude/rules/common/work-style.md`에 있다.
+`common/`의 `CLAUDE.md` 양식을 미어캣그램 문서 Git Repository에 맞게 채운 예시다. AI가 일하는 방식은 `.claude/rules/common/work-style.md`에 있다.
 
 ## 프로젝트
 
 - 사진 게시글을 올리고 댓글과 좋아요를 남기는 학습용 서비스.
-- 이 저장소: 문서. 설계 문서만 두고 코드는 없다.
+- 이 Git Repository: 문서. 설계 문서만 두고 코드는 없다.
 - 백엔드: Java 21, Spring Boot 4.1, Spring Security, JWT(jjwt), MyBatis, MySQL, MinIO, Lombok, springdoc
 - 클라이언트: Vue 3(JavaScript), Pinia 3, Vue Router 4, Axios, Vite
 - 문서 위치: `docs/`
-- 다른 저장소: <백엔드 경로>, <클라이언트 경로> (코드와 대조할 때 `/add-dir`로 연결한다)
+- 다른 Git Repository: <백엔드 경로>, <클라이언트 경로> (코드와 대조할 때 `/add-dir`로 연결한다)
 - 만들지 않는 것: 소셜 로그인, 회원 탈퇴, 게시글 통계, 배포
 
 ## 이 프로젝트의 결정

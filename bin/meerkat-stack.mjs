@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // meerkat-stack의 AI 문서를 지금 폴더에 넣는다.
-// 저장소마다 한 번씩 실행한다. COMMAND = npx --allow-git=root github:ByungjooPark/meerkat-stack
-//   COMMAND java spring mybatis spring-security   백엔드 저장소
-//   COMMAND vue                                   프론트 저장소
-//   COMMAND docs                                  문서 저장소
+// Git Repository마다 한 번씩 실행한다. COMMAND = npx --allow-git=root github:ByungjooPark/meerkat-stack
+//   COMMAND java spring mybatis spring-security   백엔드 Git Repository
+//   COMMAND vue                                   프론트 Git Repository
+//   COMMAND docs                                  문서 Git Repository
 //   COMMAND add vue                               공통 문서 없이 추가
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -100,7 +100,7 @@ for (const folder of [...(rulesOnly ? [] : ['common']), ...selected.map((name) =
   for (const file of files(base)) plan.set(relative(base, file), file);
 }
 if (values.example) {
-  // 고른 것이 한 저장소의 것이면 그 저장소용 예시를, 아니면 합친 예시를 넣는다
+  // 고른 것이 한 Git Repository의 것이면 그 Git Repository용 예시를, 아니면 합친 예시를 넣는다
   const kinds = new Set(selected.map((name) => (name === 'docs' ? 'docs' : name === 'vue' ? 'client' : 'backend')));
   const file = kinds.size === 1 ? `${[...kinds][0]}.md` : 'CLAUDE.md';
   plan.set('CLAUDE.md', join(source, 'examples', values.example, file));
