@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "bin": {
-    "meerkat": "bin/meerkat.mjs"
+    "meerkat-stack": "bin/meerkat-stack.mjs"
   },
   "files": [
     "bin",

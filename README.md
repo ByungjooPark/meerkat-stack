@@ -22,7 +22,7 @@ stacks/                      쓰는 기술만 골라 넣는다
   java-spring/               Java, Spring Boot, MyBatis 규칙
   vue/                       Vue, Pinia, Vue Router 규칙
 examples/meerkatgram/        CLAUDE.md를 채운 예시
-bin/meerkat.mjs              위의 문서를 내 프로젝트에 넣는 설치 명령
+bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 명령
 ```
 
 각 용어의 뜻은 다음과 같다.
@@ -40,53 +40,60 @@ bin/meerkat.mjs              위의 문서를 내 프로젝트에 넣는 설치 
 - Node.js(18.3 이상)와 git이 있어야 한다.
 - 문서를 넣을 곳은 **Claude Code를 실행하는 폴더(프로젝트 루트)** 다. 터미널을 그 폴더에서 연다. 백엔드와 클라이언트가 다른 저장소이면 각각 넣는다.
 
-아래 명령의 `<계정>`은 이 저장소 주소의 GitHub 계정이다.
-
-### 명령어 한 줄로 설치
+### 공통 문서만 설치
 
 ```bash
-npx github:<계정>/meerkat-stack java-spring vue
+npx github:ByungjooPark/meerkat-stack
 ```
 
-설치할지 물으면 `y`를 누른다. 쓰는 기술만 적는다(`java-spring`, `vue`). 공통 문서는 항상 들어간다.
+설치할지 물으면 `y`를 누른다. 작업 방식 규칙, 스킬, 점검 에이전트, `CLAUDE.md` 양식이 들어간다.
 
-미어캣그램이면 `CLAUDE.md`를 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
+### 공통 문서와 규칙(rules) 설치
+
+설치할 수 있는 규칙은 다음과 같다. 쓰는 것만 적는다.
+
+- `java-spring`: Java, Spring Boot, MyBatis
+- `vue`: Vue, Pinia, Vue Router
 
 ```bash
-npx github:<계정>/meerkat-stack java-spring --example meerkatgram
+npx github:ByungjooPark/meerkat-stack java-spring vue
+```
+
+### 규칙만 추가 설치
+
+설치할 수 있는 규칙: `java-spring`, `vue`
+
+공통 문서를 이미 넣었고 규칙을 더할 때는 `add`를 붙인다.
+
+```bash
+npx github:ByungjooPark/meerkat-stack add vue
+```
+
+### 미어캣그램이면
+
+`--example meerkatgram`을 붙이면 `CLAUDE.md`를 빈 양식 대신 미어캣그램 예시로 받는다. 백엔드 폴더에서는 다음과 같다.
+
+```bash
+npx github:ByungjooPark/meerkat-stack java-spring --example meerkatgram
 ```
 
 클라이언트 폴더에서는 다음과 같다.
 
 ```bash
-npx github:<계정>/meerkat-stack vue --example meerkatgram
+npx github:ByungjooPark/meerkat-stack vue --example meerkatgram
 ```
 
 ### 이미 파일이 있을 때
 
 - 내용이 다른 파일은 **덮어쓰지 않고** 이름을 알려 준다.
-- `--force`를 붙이면 `.meerkat-backup/`에 백업한 뒤 덮어쓴다. 내가 고친 규칙도 덮어쓰므로, 필요한 부분은 백업에서 다시 옮긴다.
+- `--force`를 붙이면 `.meerkat-stack-backup/`에 백업한 뒤 덮어쓴다. 내가 고친 규칙도 덮어쓰므로, 필요한 부분은 백업에서 다시 옮긴다.
 - `CLAUDE.md`는 `--force`와 `--example`을 함께 붙인 때만 덮어쓴다.
 
 문서의 새 판을 받을 때는 이렇게 한다. 새 판에서 없어진 파일은 지워지지 않는다.
 
 ```bash
-npx github:<계정>/meerkat-stack java-spring vue --force
+npx github:ByungjooPark/meerkat-stack java-spring vue --force
 ```
-
-### `meerkat` 명령으로 쓰기 (선택)
-
-여러 프로젝트에 자주 넣는다면 한 번 설치해 두고 `meerkat`으로 부를 수 있다.
-
-```bash
-npm install -g github:<계정>/meerkat-stack
-```
-
-```bash
-meerkat java-spring vue
-```
-
-`meerkat --help`로 선택할 수 있는 것을 본다. 새 판을 받으려면 `npm install -g`를 다시 실행한다.
 
 ### 명령을 쓸 수 없을 때: 내려받아 복사
 
