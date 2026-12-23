@@ -30,11 +30,10 @@ const help = `사용법: ${COMMAND} [add] [이름...] [선택]
   add <이름...>      공통 문서 없이 고른 것만 넣습니다
 
   규칙               ${rules.join(', ')}
-  설계 문서          docs (설계 스킬과 점검 에이전트)
+  설계 문서          docs (설계 문서 스킬)
 
   --example <이름>   CLAUDE.md를 고른 것에 맞는 예시로 넣습니다 (${examples.join(', ')})
   --force            내용이 다른 파일을 백업한 뒤 덮어씁니다
-  --for claude       대상 AI 도구 (지금은 claude만 지원합니다)
   --help             이 도움말`;
 
 function fail(message) {
@@ -64,7 +63,6 @@ try {
     options: {
       example: { type: 'string' },
       force: { type: 'boolean', default: false },
-      for: { type: 'string', default: 'claude' },
       help: { type: 'boolean', default: false },
     },
   });
@@ -77,7 +75,6 @@ if (values.help) {
   console.log(help);
   process.exit(0);
 }
-if (values.for !== 'claude') fail(`'${values.for}'용 문서는 아직 없습니다.`);
 const rulesOnly = positionals[0] === 'add';
 const requested = rulesOnly ? positionals.slice(1) : positionals;
 const unknown = requested.filter((name) => !stacks.includes(name));
@@ -100,10 +97,10 @@ for (const folder of [...(rulesOnly ? [] : ['common']), ...selected.map((name) =
   for (const file of files(base)) plan.set(relative(base, file), file);
 }
 if (values.example) {
-  // 고른 것이 한 Git Repository의 것이면 그 Git Repository용 예시를, 아니면 합친 예시를 넣는다
+  // 예시는 Git Repository마다 다르므로 고른 것이 한 Git Repository의 것이어야 한다
   const kinds = new Set(selected.map((name) => (name === 'docs' ? 'docs' : name === 'vue' ? 'client' : 'backend')));
-  const file = kinds.size === 1 ? `${[...kinds][0]}.md` : 'CLAUDE.md';
-  plan.set('CLAUDE.md', join(source, 'examples', values.example, file));
+  if (kinds.size !== 1) fail('--example은 백엔드, 프론트(vue), 문서(docs) 중 한 가지만 골라 쓰세요.');
+  plan.set('CLAUDE.md', join(source, 'examples', values.example, `${[...kinds][0]}.md`));
 }
 
 const backup = join(target, BACKUP, new Date().toISOString().replace(/[:.]/g, '-'));

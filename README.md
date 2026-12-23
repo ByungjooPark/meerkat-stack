@@ -55,7 +55,7 @@ Git Repository마다 [설치](#5-설치)하고 [CLAUDE.md를 채운다](#6-처�
 
 (질의서) → 정책서 → 요구사항 명세서 → 아키텍처 → ERD → API → 화면 설계 → 화면 시안 → 플로우차트 → 확정
 
-작은 프로젝트라면 요구사항 명세서, ERD, API만 써도 된다. 요청 예는 [설계 문서](#설계-문서)에 있다.
+작은 프로젝트라면 요구사항 명세서, ERD, API만 써도 된다. 요청 예와 확정 전 점검은 [설계 문서](#설계-문서)에 있다.
 
 ### 4. 코드 Git Repository 준비하기
 
@@ -66,7 +66,18 @@ Git Repository마다 [설치](#5-설치)하고 [CLAUDE.md를 채운다](#6-처�
 
 ### 5. 기능 하나 만들기
 
-한 번에 하나씩 만든다. 작업 브랜치 → "FN-AUTH-001 구현해 줘"(문서가 없으면 만들 내용을 설명) → 실행해서 확인 → "코드 점검해 줘" → "커밋해 줘" → "PR 올려 줘" 순서다. 자세한 설명은 [개발](#개발)에 있다.
+한 번에 하나씩 만든다.
+
+1. 개발용 브랜치(예: `dev`)에서 작업 브랜치(예: `feat/login`)를 만든다.
+2. "FN-AUTH-001 구현해 줘"라고 요청한다. 문서가 없으면 만들 내용을 설명한다. AI가 무엇을 왜 바꿀지 설명하면 읽고, 모르는 것은 되묻고, 괜찮으면 승인한다.
+3. 실행해서 확인한다.
+4. "코드 점검해 줘"라고 요청하고, 고칠 것을 골라 고친다.
+5. "커밋해 줘", "PR 올려 줘"라고 요청한다.
+6. PR의 **대상 브랜치가 맞는지 확인**하고, 머지는 직접 한다.
+
+```bash
+git switch dev && git pull && git switch -c feat/login
+```
 
 ### 6. 요구가 바뀌면
 
@@ -85,7 +96,7 @@ stacks/                      쓰는 기술만 골라 넣는다
   mybatis/                   MyBatis 규칙
   spring-security/           접근 제어와 토큰 규칙
   vue/                       Vue, Pinia, Vue Router 규칙
-  docs/                      설계 문서 스킬과 점검 에이전트
+  docs/                      설계 문서 스킬
 examples/meerkatgram/        CLAUDE.md를 채운 예시
 bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 명령
 ```
@@ -95,7 +106,6 @@ bin/meerkat-stack.mjs        위의 문서를 내 프로젝트에 넣는 설치 
 - **CLAUDE.md**: AI가 대화를 시작할 때 읽는 프로젝트 소개서
 - **rules(규칙)**: 코드를 쓸 때 따르는 규칙. 파일 위에 `paths`가 있으면 해당하는 파일을 다룰 때만 읽고, 없으면 항상 읽는다.
 - **skills(스킬)**: "커밋해줘"처럼 특정 일을 요청했을 때 따르는 절차
-- **agents(에이전트)**: 따로 일을 맡아 결과만 알려 주는 보조 AI
 
 ## 5. 설치
 
@@ -124,7 +134,7 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack
 - `mybatis`: 매퍼, SQL, 엔티티
 - `spring-security`: 접근 제어, 비밀번호, 토큰과 쿠키(JWT)
 - `vue`: Vue, Pinia, Vue Router
-- `docs`: 설계 문서 스킬(정책서부터 플로우차트까지)과 점검 에이전트
+- `docs`: 설계 문서 스킬(정책서부터 플로우차트까지)
 
 `spring`, `mybatis`, `spring-security`를 고르면 `java`는 함께 들어간다.
 
@@ -146,7 +156,7 @@ npx --allow-git=root github:ByungjooPark/meerkat-stack vue
 npx --allow-git=root github:ByungjooPark/meerkat-stack docs
 ```
 
-한 Git Repository에서 모두 할 때는 `java spring mybatis spring-security docs vue`처럼 함께 적는다.
+한 Git Repository에서 모두 할 때는 `java spring mybatis spring-security docs vue`처럼 함께 적는다. 이때 아래의 `--example`은 쓸 수 없다.
 
 ### 규칙만 추가 설치
 
@@ -197,7 +207,10 @@ claude --add-dir ../my-project-doc
 - `--force`를 붙이면 `.meerkat-stack-backup/`에 백업한 뒤 덮어쓴다. 내가 고친 규칙도 덮어쓰므로, 필요한 부분은 백업에서 다시 옮긴다.
 - `CLAUDE.md`는 `--force`와 `--example`을 함께 붙인 때만 덮어쓴다.
 
-문서의 새 판을 받을 때는 설치할 때의 명령에 `--force`를 붙인다. 새 판에서 없어진 파일은 지워지지 않는다.
+문서의 새 판을 받을 때는 설치할 때의 명령에 `--force`를 붙인다. 새 판에서 없어진 파일은 지워지지 않으므로, 아래가 남아 있으면 직접 지운다.
+
+- `.claude/agents/req-spec-checker.md`, `.claude/agents/design-doc-checker.md`
+- `.claude/skills/impl-flow/references/`
 
 ```bash
 npx --allow-git=root github:ByungjooPark/meerkat-stack java spring mybatis spring-security --force
@@ -259,18 +272,7 @@ AI는 내 프로젝트를 모른다. `CLAUDE.md`의 `<...>`를 채운다. 직접
 | 커밋 | "커밋해 줘" | `git-commit` |
 | PR 만들기 | "PR 올려 줘" | `git-pr` |
 
-하루의 흐름은 보통 이렇다.
-
-1. 개발용 브랜치(예: `dev`)에서 작업 브랜치(예: `feat/login`)를 만든다.
-2. 기능을 요청한다. AI가 무엇을 왜 바꿀지 설명하면 읽고, 모르는 것은 되묻고, 괜찮으면 승인한다.
-3. 실행해서 확인한다.
-4. "코드 점검해 줘"라고 요청하고, 고칠 것을 골라 고친다.
-5. "커밋해 줘", "PR 올려 줘"라고 요청한다.
-6. PR의 **대상 브랜치가 맞는지 확인**하고, 머지는 직접 한다.
-
-```bash
-git switch dev && git pull && git switch -c feat/login
-```
+기능 하나를 만드는 순서는 [기능 하나 만들기](#5-기능-하나-만들기)에 있다.
 
 코드 점검에서 지적이 많으면(4개 이상) 결과를 `review_<번호>.md` 파일로 준다. 항목마다 **답변** 칸에 쓰고 "답변했어"라고 알리면, 고치기로 한 것만 고친다. 이 파일은 요청하지 않으면 커밋하지 않는다.
 
@@ -278,22 +280,23 @@ git switch dev && git pull && git switch -c feat/login
 
 **문서 Git Repository**에서 요청한다. 문서를 먼저 쓰면 AI가 그 문서를 기준으로 구현한다. 문서가 없어도 구현은 할 수 있고, 이때는 만들 내용을 확인받고 진행한다.
 
-| 순서 | 문서 | 요청 예 | 스킬 |
-|---|---|---|---|
-| 0 | 요구 정리(요구가 막연할 때) | "질의서 먼저 만들어 줘" | `req-questions` |
-| 1 | 정책서 | "회원 정책 정리해 줘" | `policy-doc` |
-| 2 | 요구사항 명세서 | "요구사항 명세서 작성해 줘" | `req-spec` |
-| 3 | 아키텍처 설계서 | "아키텍처 설계서 작성해 줘" | `arch-doc` |
-| 4 | ERD 설계서 | "ERD 설계해 줘" | `erd-doc` |
-| 5 | API 설계서 | "API 설계해 줘" | `api-doc` |
-| 6 | 화면 설계서 | "화면 설계해 줘" | `screen-doc` |
-| 7 | 화면 시안 | "로그인 화면 시안 만들어 줘" | `screen-prototype` |
-| 8 | 플로우차트 | "로그인 기능 플로우차트 만들어 줘" | `flow-doc` |
-| 확정 | 버전을 붙여 확정 | "정책서 확정해 줘" | `doc-release` |
+| 문서 | 요청 예 | 스킬 |
+|---|---|---|
+| 요구 정리(요구가 막연할 때) | "질의서 먼저 만들어 줘" | `req-questions` |
+| 정책서 | "회원 정책 정리해 줘" | `policy-doc` |
+| 요구사항 명세서 | "요구사항 명세서 작성해 줘" | `req-spec` |
+| 아키텍처 설계서 | "아키텍처 설계서 작성해 줘" | `arch-doc` |
+| ERD 설계서 | "ERD 설계해 줘" | `erd-doc` |
+| API 설계서 | "API 설계해 줘" | `api-doc` |
+| 화면 설계서 | "화면 설계해 줘" | `screen-doc` |
+| 화면 시안 | "로그인 화면 시안 만들어 줘" | `screen-prototype` |
+| 플로우차트 | "로그인 기능 플로우차트 만들어 줘" | `flow-doc` |
+| 확정 전 점검 | "명세서 확정 전 점검해 줘" | `doc-release` |
+| 버전을 붙여 확정 | "정책서 확정해 줘" | `doc-release` |
 
 - 문서는 `docs/` 아래에 생긴다. 작성 중인 초안은 `docs/<문서>/_work/<버전>/`에 있다.
 - AI가 묻는 것은 `review.md`의 **답변** 칸에 쓰고 "답변했어"라고 알린다.
-- 작은 연습 과제에는 전부 쓰지 않아도 된다. 2번, 4번, 5번부터 해 보는 것을 권한다.
+- 확정 전 점검은 **새 대화**에서 요청하는 것을 권한다. 문서를 쓴 대화에서는 빠진 것을 놓치기 쉽다.
 
 ### 플로우차트
 
@@ -308,13 +311,6 @@ node .claude/skills/flow-doc/scripts/build-html.mjs docs/07-flowchart/07-flowcha
 ```
 
 - 선이 겹치거나 글자가 이상하게 끊기면 어느 그림인지 알려 주고 고쳐 달라고 한다.
-
-### 문서 점검
-
-확정하기 전에 점검을 맡길 수 있다. 점검도 사용량을 쓴다.
-
-- "req-spec-checker로 명세서를 점검해 줘"
-- "design-doc-checker로 설계서를 점검해 줘"
 
 ## 8. 내 방식에 맞게 바꾸기
 
